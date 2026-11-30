@@ -1,8 +1,8 @@
 from sqlalchemy import create_engine 
 from sqlalchemy.orm import sessionmaker 
+from app.config import settings 
 
-DATABASE_URL = "postgresql+psycopg://localhost:5432/warsaw_alert"
-engine = create_engine(DATABASE_URL)
+engine = create_engine(settings.DATABASE_URL)
 SessionLocal = sessionmaker(bind=engine) #bind craeted sessions with Engine
 
 def get_db():

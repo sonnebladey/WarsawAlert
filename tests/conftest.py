@@ -5,10 +5,9 @@ from app.models.base import Base
 from app.models.report import Report 
 from app.main import app 
 from app.database import get_db 
+from app.config import settings 
 
-
-TEST_DATABASE_URL = "postgresql+psycopg://localhost:5432/warsaw_alert_test"
-test_engine = create_engine(TEST_DATABASE_URL)
+test_engine = create_engine(settings.TEST_DATABASE_URL)
 
 TestingSessionLocal = sessionmaker(bind=test_engine)
 

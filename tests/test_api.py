@@ -170,3 +170,23 @@ def test_pagination_offset(seed_reports):
     assert first_page[0]["id"] != second_page[0]["id"]
     
     #limit number of recorts to retunr/ offset number of record to skip 
+    
+def test_cors_allowed_origin():
+    response = client.get(
+        "/health", 
+        headers={"Origin":"http://localhost:5173"}
+    )
+        
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+        
+#origin - from what port the request would be sent 
+#acces control allow origin - http response header which says to browser which origin is allowed to read the answer 
+        
+def test_cors_disallowed_origin():
+    response = client.get(
+        "/health", 
+        headers={"Origin":"http://unknown.com"}
+    )   
+    
+    assert "access-control-allow-origin" not in response.headers    
